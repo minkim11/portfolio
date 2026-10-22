@@ -412,7 +412,8 @@
     .star-trigger { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--white); font: inherit; text-decoration: none; border: 0; background: transparent; padding: 0; cursor: pointer; }
     .star-trigger:focus-visible { outline: 1px solid #b9c5ef; outline-offset: 6px; border-radius: 5px; }
     .skill-list .star-trigger { cursor: default; }
-    .star-hit { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; }
+    .star-hit { position: relative; display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; }
+    .project-click-hint { position: absolute; left: 50%; top: 10px; transform: translate(-50%, -100%); color: #c2c9ed; font-size: .85rem; font-weight: 400; line-height: 1; white-space: nowrap; pointer-events: none; }
     /* A small window onto a bright star in the original photograph. */
     .photo-star { display: block; width: 20px; height: 20px; background: url("assets/stars-footer.jpg") -1065px -37px / 1920px 1280px no-repeat; mask-image: radial-gradient(circle, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%); opacity: .75; filter: brightness(1); transition: opacity .25s, filter .25s, transform .25s; }
     .project-summary .photo-star { transform: scale(1.3); }
@@ -508,7 +509,7 @@
       <div class="project-list">
         <svg class="constellation-lines" aria-hidden="true"></svg>
         <article class="project-summary star-item">
-          <a class="star-trigger" href="#localstamp-detail" aria-label="로컬스탬프 상세 보기" aria-describedby="localstamp-tip" aria-haspopup="dialog" aria-controls="localstamp-detail"><span class="star-hit" aria-hidden="true"><span class="photo-star"></span></span><h3>로컬스탬프</h3></a>
+          <a class="star-trigger" href="#localstamp-detail" aria-label="로컬스탬프 상세 보기" aria-describedby="localstamp-tip" aria-haspopup="dialog" aria-controls="localstamp-detail"><span class="star-hit" aria-hidden="true"><span class="project-click-hint">✓click!</span><span class="photo-star"></span></span><h3>로컬스탬프</h3></a>
           <span class="star-tooltip" id="localstamp-tip" role="tooltip">지역 행사와 체험을 예약하는 서비스<br>인증·회원, 쿠폰, 후기<br>26.07–26.08 · 6주 · 4인</span>
         </article>
         <article class="project-summary star-item">
