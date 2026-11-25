@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 385" role="img" aria-labelledby="title description">
+  <title id="title">nbc-checkout-system ERD</title>
+  <desc id="description">주문은 최대 한 결제와 여러 주문 항목에 연결됩니다. 주문 항목은 상품을 참조합니다. 주제와 관련된 관계와 필드만 표시한 부분 ERD입니다.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Malgun Gothic", sans-serif; fill: #cbd2e6; font-size: 14px; }
+    rect { fill: #11192b; stroke: #35415e; }
+    .entity { fill: #b9c9f2; font-size: 16px; font-weight: 600; }
+    .rule { stroke: #35415e; }
+    .relation { fill: none; stroke: #aebff1; stroke-width: 1.2; }
+    .relation-label rect { fill: #0c101f; stroke: none; }
+    .relation-label text { fill: #b9c9f2; font-size: 13px; }
+  </style>
+  <path class="relation" d="M340 93H460M185 166V210M340 283H460"/><g class="relation-label"><rect x="352" y="76" width="96" height="23"/><text x="400" y="93" text-anchor="middle">1 : 0..1</text></g><g class="relation-label"><rect x="137" y="178" width="96" height="23"/><text x="185" y="195" text-anchor="middle">1 : N</text></g><g class="relation-label"><rect x="352" y="266" width="96" height="23"/><text x="400" y="283" text-anchor="middle">N : 1</text></g>
+  <g><rect x="30" y="20" width="310" height="146" rx="7"/><path class="rule" d="M30 56h310"/><text class="entity" x="46" y="44">orders</text><text class="field" x="46" y="78">PK  id</text><text class="field" x="46" y="100">FK  member_id</text><text class="field" x="46" y="122">totalAmount / usedPoint</text><text class="field" x="46" y="144">orderStatus</text></g><g><rect x="460" y="20" width="310" height="146" rx="7"/><path class="rule" d="M460 56h310"/><text class="entity" x="476" y="44">payments</text><text class="field" x="476" y="78">PK  id</text><text class="field" x="476" y="100">FK, UK  order_id</text><text class="field" x="476" y="122">UK  portOnePaymentId</text><text class="field" x="476" y="144">status / version</text></g><g><rect x="30" y="210" width="310" height="146" rx="7"/><path class="rule" d="M30 246h310"/><text class="entity" x="46" y="234">order_items</text><text class="field" x="46" y="268">PK  id (상속)</text><text class="field" x="46" y="290">FK  order_id</text><text class="field" x="46" y="312">FK  product_id (상속)</text><text class="field" x="46" y="334">quantities / price</text></g><g><rect x="460" y="230" width="310" height="102" rx="7"/><path class="rule" d="M460 266h310"/><text class="entity" x="476" y="254">products</text><text class="field" x="476" y="288">PK  id</text><text class="field" x="476" y="310">stockQuantity</text></g>
+</svg>
